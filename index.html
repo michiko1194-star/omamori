@@ -351,7 +351,7 @@ async function del(id){
   items.delete(id);renderAll();
   if(mode==="db"){try{await col.doc(id).delete()}catch(e){toast("削除できませんでした")}}else writeLocal();
 }
-setStatus("書いたメモはこの端末の中だけに保存されます（機種変更の前は「マイメモ」からバックアップしてください）");
+setStatus("書いたメモはこの携帯端末の中だけに保存されます（機種変更の前は「マイメモ」からバックアップしてください）");
 const all=k=>[...items].filter(([,v])=>v.kind===k);
 
 /* ---------- dialog ---------- */
