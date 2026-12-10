@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服薬指導のおまもり</title>
+<meta name="theme-color" content="#1d4fa3">
+<meta name="description" content="薬剤師向けの無料の服薬指導ノート。患者さんへの質問リスト、疑義照会の型、新薬情報、制度変化のメモ。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and clinical: a pocket tool for a returning pharmacist, now a notebook she grows herself
+   IDEA a medicine envelope (薬袋) — printed header strip, punched corner, dotted fold line; own additions are handwritten-style notes
+   PICTURE the envelope card holding the live question list for the chosen drug class
+   COLOUR white paper, ink near-black, dispensing blue #1d4fa3, label red #d2352b for cautions, own notes in amber-free pencil grey-blue tag
+   TYPE Zen Kaku Gothic New display + Noto Sans JP text
+   LAYOUT laptop: chips and mode on top, envelope left (wide), guidance column right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1520);--ink:light-dark(#15191f,#e8edf4);--mute:light-dark(#5a6472,#9aa7b8);--blue:light-dark(#1d4fa3,#7fa7ee);--bluebg:light-dark(#eaf0fb,#17233a);--red:light-dark(#d2352b,#ff8a80);--redbg:light-dark(#fdeeec,#33191a);--line:light-dark(#d6dce5,#2a3546);--card:light-dark(#ffffff,#141c29);--mine:light-dark(#2a7f62,#6fd3ad);--minebg:light-dark(#e8f5ef,#132a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 12px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(26px,4vw,38px);font-weight:900}
+.top .st{font-size:13px;opacity:.9}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:0 max(5vw,16px);background:var(--blue)}
+nav.tabs button{font:700 15px "Zen Kaku Gothic New",sans-serif;color:#fff;background:transparent;border:0;padding:12px 14px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer;opacity:.85}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--blue);opacity:1}
+nav.tabs button.add{opacity:1;border:1.5px dashed rgba(255,255,255,.7);border-bottom:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 40px}
+.panel{display:none}.panel.on{display:block}
+.label{font-size:13px;color:var(--mute);font-weight:500;margin:0 0 6px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:500 15px "Noto Sans JP",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.mine{border-color:var(--mine)}
+.chip.plus{border-style:dashed;color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:18px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--blue);border-radius:12px;overflow:hidden}
+.seg button{font:700 15px "Zen Kaku Gothic New",sans-serif;background:var(--card);color:var(--blue);border:0;padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--blue)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.env{position:relative;background:var(--card);border:2px solid var(--blue);border-radius:6px 6px 14px 14px}
+.env::before{content:"";position:absolute;top:14px;right:18px;width:16px;height:16px;border-radius:50%;border:2px solid var(--blue);background:var(--bg)}
+.envhead{background:var(--blue);color:#fff;padding:14px 50px 12px 20px;border-bottom:2px dashed color-mix(in srgb,#fff 60%,var(--blue))}
+.envhead small{display:block;font-size:13px;opacity:.9}
+.envhead h2{font-size:clamp(24px,3.2vw,32px);font-weight:900}
+.envbody{padding:14px 20px 20px}
+.qs{list-style:none;margin:0;padding:0}
+.qs li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dotted var(--line)}
+.qs li:last-child{border-bottom:0}
+.qs input{width:24px;height:24px;margin-top:3px;flex:none;accent-color:var(--blue)}
+.qs label{flex:1;font-size:17px;cursor:pointer}
+.qs li.done label{color:var(--mute);text-decoration:line-through}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:0 7px;margin-right:6px;white-space:nowrap;vertical-align:1px}
+.tag.p{background:var(--blue);color:#fff}
+.tag.o{background:var(--bluebg);color:var(--blue)}
+.tag.m{background:var(--minebg);color:var(--mine)}
+.why{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.x{flex:none;border:0;background:transparent;color:var(--mute);font-size:13px;min-height:32px;padding:4px 8px;border-radius:8px;cursor:pointer}
+.x:hover{background:var(--redbg);color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{font:700 15px "Zen Kaku Gothic New",sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:1.5px solid var(--blue);background:var(--card);color:var(--blue)}
+.btn.fill{background:var(--blue);color:#fff}
+.btn.red{border-color:var(--red);background:var(--red);color:#fff}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:14px}
+.side{display:grid;gap:16px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+.box h3{font-size:18px;margin-bottom:8px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.box ul{margin:0;padding-left:1.2em}.box li{margin:4px 0}
+.box li.mine{color:var(--mine)}
+.box.warn{border-color:color-mix(in srgb,var(--red) 45%,var(--line));background:var(--redbg)}
+.box.warn h3{color:var(--red)}
+.box.note{border-color:var(--mine);background:var(--minebg)}
+.box.note h3{color:var(--mine)}
+.box.note textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:16px;resize:vertical}
+.small{font-size:13px;color:var(--mute)}
+.foot{font-size:13px;color:var(--mute);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 56px;border-bottom:1px dotted var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font:900 20px/40px "Zen Kaku Gothic New",sans-serif;text-align:center}
+.steps b{display:block;font-size:17px}
+.say{display:block;margin-top:6px;background:var(--bluebg);border-radius:8px;padding:8px 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.yr{font:900 15px "Zen Kaku Gothic New",sans-serif;color:var(--blue);white-space:nowrap}
+h2.sec{font-size:clamp(24px,3vw,30px);margin:6px 0 6px}
+.head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:6px}
+p.lead{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.dc{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:14px 16px;background:var(--card)}
+.dc.k外{border-left-color:#2a9d8f}.dc.k注{border-left-color:var(--red)}
+.dc.mine{border-style:solid dashed dashed dashed}
+.dc .mt{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.dc h3{font-size:19px;margin:4px 0 0}
+.gn{font-size:14px;color:var(--mute)}
+.dc .ef{font-weight:700;margin:8px 0 2px}
+.dc .pt{margin:4px 0 0;font-size:15px}
+.dc .pt b{color:var(--red)}
+.entry{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.entry h3{font-size:18px}
+.entry p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.entry .ea{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.empty{color:var(--mute);padding:18px;border:1.5px dashed var(--line);border-radius:12px;text-align:center}
+input.f,select.f,textarea.f{width:100%;font-size:16px;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+textarea.f{min-height:110px;resize:vertical}
+.ov{position:fixed;inset:0;background:rgba(10,15,25,.5);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:20;overflow:auto}
+.ov.on{display:flex}
+.dlg{background:var(--bg);border-radius:16px;padding:20px;width:min(560px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dlg h2{font-size:22px;margin-bottom:12px}
+.dlg .fld{margin-bottom:12px}
+.dlg .acts{justify-content:flex-end}
+details.bk{margin-top:24px}
+details.bk summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display:flex;align-items:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+#toast.show{opacity:1}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.tabs button{padding:10px 10px;font-size:14px}.qs label{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>服薬指導のおまもり</h1>
+  <span class="st" id="st">保存先を確認中…</span>
+</header>
+<nav class="tabs" role="tablist" aria-label="表示の切り替え" id="tabs"></nav>
+
+<main class="wrap">
+  <section class="panel" id="p-q" role="tabpanel">
+    <span class="label">薬の分類</span>
+    <div class="chips" id="chips"></div>
+    <div class="bar">
+      <div>
+        <span class="label">今回の処方</span>
+        <div class="seg" id="seg">
+          <button data-m="n" aria-pressed="true">新規</button>
+          <button data-m="c" aria-pressed="false">継続</button>
+          <button data-m="x" aria-pressed="false">変更・追加</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="env" aria-live="polite">
+        <div class="envhead"><small id="envsub"></small><h2 id="envtitle"></h2></div>
+        <div class="envbody">
+          <ul class="qs" id="qs"></ul>
+          <div class="acts">
+            <button class="btn fill" id="next">次の患者さんへ（チェックを消す）</button>
+            <button class="btn" id="copy">質問をコピー</button>
+            <button class="btn" id="addq">＋質問を追加</button>
+            <button class="btn" id="delcls" hidden>この分類を削除</button>
+          </div>
+        </div>
+      </article>
+      <aside class="side">
+        <div class="box note"><h3>自分のメモ</h3><textarea id="clsnote" aria-label="この分類の自分のメモ" placeholder="この分類で気づいたこと、先輩に教わったことなど"></textarea><div class="small" id="notest">入力をやめると自動で保存されます</div></div>
+        <div class="box"><h3>必ず伝えること <button class="btn sm" data-add="t">＋追加</button></h3><ul id="tell"></ul></div>
+        <div class="box warn"><h3>注意すること <button class="btn sm" data-add="w">＋追加</button></h3><ul id="warn"></ul></div>
+        <div class="box"><h3>会話のきっかけ <button class="btn sm" data-add="k">＋追加</button></h3><ul id="talk"></ul></div>
+      </aside>
+    </div>
+    <p class="foot">内容は一般的な目安のたたき台です。個々の薬の用法・相互作用・禁忌は必ず添付文書や最新の情報で確認し、最終判断は薬剤師が行ってください。患者さんの個人情報は書き込まないでください。<span class="tag m">自分</span>の印は自分で追加した内容です。</p>
+  </section>
+
+  <section class="panel" id="p-g" role="tabpanel">
+    <h2 class="sec">疑義照会は6つの順番で話す</h2>
+    <p class="lead">電話の前にメモを用意し、この順番で話すと短く伝わります。</p>
+    <ol class="steps">
+      <li><b>名乗る</b><span class="say">「◯◯薬局の薬剤師、◯◯と申します。処方箋の内容についてご確認させてください。」</span></li>
+      <li><b>患者を特定する</b><span class="say">「本日◯日発行、◯◯様、生年月日◯年◯月◯日の処方箋です。」</span></li>
+      <li><b>疑義を一文で</b><span class="say">「◯◯錠の用量が、添付文書の通常量を超えているようです。」</span></li>
+      <li><b>根拠を添える</b><span class="say">「患者さんから、他院で◯◯を服用中と伺っています。」</span></li>
+      <li><b>代案を出す</b><span class="say">「◯◯への変更、または◯◯mgへの減量はいかがでしょうか。」</span></li>
+      <li><b>復唱して記録する</b><span class="say">「◯◯を◯◯に変更、で承りました。」回答者名・時刻・内容を薬歴と処方箋に記録。</span></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="p-n" role="tabpanel">
+    <div class="head"><h2 class="sec">過去1年に出た新薬</h2><button class="btn" id="adddrug">＋自分で薬を追加</button></div>
+    <p class="lead" id="ndlead">薬価収載された新薬のうち、薬局で扱う薬を表示しています。</p>
+    <p class="small" id="ndmeta" style="margin:-10px 0 16px"></p>
+    <div class="bar">
+      <div style="flex:1 1 260px">
+        <label class="label" for="nq">製品名・一般名・病名で探す</label>
+        <input id="nq" class="f" type="search" placeholder="例：片頭痛、インスリン">
+      </div>
+      <div>
+        <span class="label">剤形</span>
+        <div class="seg" id="nf">
+          <button data-f="" aria-pressed="true">すべて</button>
+          <button data-f="内" aria-pressed="false">内服</button>
+          <button data-f="外" aria-pressed="false">吸入・点眼</button>
+          <button data-f="注" aria-pressed="false">自己注射ほか</button>
+        </div>
+      </div>
+    </div>
+    <p class="small" id="ndhint" style="margin:0 0 10px">カードの「↑」「↓」で順番を入れ替え、「削除」で一覧から外せます。外したカードは下の「一覧にない新薬」から戻せます。</p>
+    <div class="cards" id="nd"></div>
+    <p id="ndreset" hidden style="margin:10px 0 0"><button class="x" id="ndresetb">並び順を元に戻す</button></p>
+    <details class="bk" id="ndmore" hidden><summary id="ndmoresum"></summary><p class="small" style="margin:8px 0">院内で使う注射薬や、自己注射の対象か確認できていない注射薬と、一覧から外したカードです。「＋一覧に入れる」で上の一覧に加わります。</p><div class="cards" id="ndm"></div></details>
+    <details class="bk" id="ndold" hidden><summary id="ndoldsum"></summary><div class="cards" id="ndo"></div></details>
+    <p class="foot">一覧は定期的に自動でチェックし、新しく薬価収載された薬を追加します。収載から1年を過ぎた薬は「1年より前の新薬」に移ります。<span class="tag o">未確認</span>は自動で追加されたもの、<span class="tag p">確認済み</span>は内容を確認したものです。作用機序と薬局でのポイントはたたき台なので、必ず添付文書と製薬会社の情報で確認してください。主な出典：厚生労働省ホームページ（中央社会保険医療協議会 総会資料「医薬品の新規薬価収載について」、薬価基準収載品目リスト）。各カードの「出典」から、その回の厚生労働省の資料ページを開けます。<br><a href="https://www.mhlw.go.jp/stf/shingi/shingi-chuo_128154.html" style="color:var(--blue)">中央社会保険医療協議会 総会（厚生労働省）</a>　<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000078916.html" style="color:var(--blue)">医療保険が適用される医薬品について（厚生労働省）</a></p>
+  </section>
+
+  <section class="panel" id="p-m" role="tabpanel">
+    <h2 class="sec">ブランクの間に変わったこと</h2>
+    <p class="lead">復帰前に押さえておきたい制度の変化です。詳細と最新の改定内容は厚生労働省の資料で確認してください。</p>
+    <div class="cards" id="memo"></div>
+  </section>
+
+  <section class="panel" id="p-x" role="tabpanel">
+    <div class="head"><h2 class="sec" id="xtitle"></h2>
+      <div class="acts" style="margin:0"><button class="btn fill" id="addentry">＋書く</button><button class="btn" id="rentab">名前を変える</button><button class="btn" id="deltab">タブを削除</button></div>
+    </div>
+    <div style="margin:10px 0 16px;max-width:420px"><input id="xq" class="f" type="search" placeholder="このタブの中を探す" aria-label="このタブの中を探す"></div>
+    <div class="cards" id="entries"></div>
+    <details class="bk" id="bk">
+      <summary>バックアップと復元</summary>
+      <p class="small">自分で追加した内容をすべて文字にしてコピーできます。メールやメモ帳に貼って保管しておくと安心です。復元するときは、その文字を下に貼って「復元」を押します。</p>
+      <div class="acts"><button class="btn" id="bkcopy">すべてコピー</button></div>
+      <textarea class="f" id="bktext" style="margin-top:10px" placeholder="ここにバックアップの文字を貼る" aria-label="復元するバックアップ"></textarea>
+      <div class="acts"><button class="btn" id="bkload">復元</button></div>
+    </details>
+  </section>
+</main>
+<footer style="text-align:center;font-size:13px;color:var(--mute);padding:24px 16px 32px">無料・広告なし。患者さんの個人情報は書き込まないでください。　<a href="privacy.html" style="color:var(--blue)">プライバシーポリシー</a></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dlgt">
+  <form class="dlg" id="dlg">
+    <h2 id="dlgt"></h2>
+    <div id="dlgf"></div>
+    <div class="acts"><button type="button" class="btn" id="dlgc">やめる</button><button type="submit" class="btn fill" id="dlgo">保存</button></div>
+  </form>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const D=[
+{id:"bp",name:"降圧薬",sub:"ARB・ACE阻害薬・Ca拮抗薬・利尿薬",
+ q:[["n","ご自宅で血圧を測っていますか？","家庭血圧は効果判定の大事な材料"],["n","妊娠の予定や可能性はありますか？","ARB・ACE阻害薬は妊婦に禁忌"],["a","立ちくらみやふらつきはありませんか？","過降圧のサイン"],["c","最近の家庭血圧はどのくらいですか？",""],["c","足のむくみは出ていませんか？","Ca拮抗薬の副作用"],["x","以前の薬から変わって、体調の変化はありますか？",""],["a","飲み忘れはどのくらいありますか？","効果不十分の原因になりやすい"]],
+ t:["血圧が下がっても自己判断で中止しない","起き上がるときはゆっくり","ACE阻害薬：空咳が続くときは相談"],
+ w:["ARB・ACE阻害薬＋カリウム保持性利尿薬・NSAIDs：高カリウム・腎機能に注意","下痢や嘔吐で脱水のときは過降圧・腎機能悪化に注意","一部のCa拮抗薬はグレープフルーツで作用増強"],
+ k:["最近、塩分は控えていますか？","朝と夜、どちらで測ることが多いですか？"]},
+{id:"ac",name:"抗凝固薬",sub:"DOAC・ワルファリン",
+ q:[["a","あざができやすい、歯ぐきから血が出る、黒い便などはありませんか？","出血のサイン"],["a","歯医者さんや手術、内視鏡の予定はありますか？","休薬の判断は医師へ"],["a","市販の痛み止めやサプリを使っていますか？","NSAIDs併用で出血リスク"],["n","飲み忘れたときの対応はご存じですか？","対応は薬ごとに異なる"],["c","ワルファリンの方：納豆・青汁・クロレラは控えていますか？","ビタミンKで作用減弱"],["c","最近の血液検査（INRや腎機能）の結果は聞いていますか？",""]],
+ t:["自己判断で中止しない","受診・抜歯の際は必ず服用中と伝える","飲み忘れ時の対応は薬ごとに添付文書どおり説明"],
+ w:["NSAIDs・抗血小板薬との併用で出血リスク上昇","DOACは腎機能・年齢・体重で用量調整が必要なものがある","ワルファリンは相互作用が非常に多い（抗菌薬などで作用増強）"],
+ k:["最近、転んだりぶつけたりしていませんか？","お口の中のトラブルはありませんか？"]},
+{id:"dm",name:"糖尿病薬",sub:"SU薬・DPP-4阻害薬・SGLT2阻害薬・メトホルミンなど",
+ q:[["a","冷や汗、手の震え、強い空腹感などの低血糖症状はありませんか？",""],["n","食事がとれないときの対応（シックデイ）を主治医と決めていますか？",""],["a","水分は十分とれていますか？","SGLT2阻害薬で脱水に注意"],["c","造影剤を使う検査の予定はありますか？","メトホルミンは検査前後の休薬あり"],["c","最近の血糖値やHbA1cはどうでしたか？",""],["x","お酒はどのくらい飲みますか？","メトホルミン・低血糖リスク"]],
+ t:["低血糖時はブドウ糖をとる（α-GI併用時は必ずブドウ糖）","体調不良で食事がとれないときは早めに相談","SGLT2阻害薬：尿路・陰部の感染症状に注意"],
+ w:["SU薬・インスリンは低血糖を起こしやすい（特に高齢者）","SGLT2阻害薬：脱水、ケトアシドーシス","メトホルミン：腎機能低下、脱水、ヨード造影剤で乳酸アシドーシスのリスク"],
+ k:["最近の食事のリズムはどうですか？","運動はどんなことをしていますか？"]},
+{id:"st",name:"脂質異常症",sub:"スタチンなど",
+ q:[["a","筋肉の痛みや力の入りにくさはありませんか？","横紋筋融解症の初期症状"],["a","尿の色が赤褐色になったことはありませんか？",""],["c","最近の血液検査の結果は聞いていますか？",""],["n","服用のタイミング（朝・夕）は守れそうですか？",""]],
+ t:["症状がなくても続ける薬であること","強い筋肉痛・脱力・赤褐色尿はすぐ連絡"],
+ w:["フィブラート系との併用や腎機能低下で筋障害リスク上昇","一部のスタチンはグレープフルーツで血中濃度上昇"],
+ k:["食事で気をつけていることはありますか？","健康診断の結果はいかがでしたか？"]},
+{id:"in",name:"吸入薬",sub:"喘息・COPD",
+ q:[["n","一度、吸入の手順を見せていただけますか？","手技の確認が最重要"],["a","吸入のあと、うがいをしていますか？","吸入ステロイドで口腔カンジダ・声がれ"],["a","毎日使う薬と、発作のときに使う薬の区別はついていますか？",""],["c","夜や朝方に咳や息苦しさで目が覚めることはありますか？","コントロール状態の目安"],["c","発作止めを使う回数は増えていませんか？",""],["x","新しい吸入器の使い方で不安な点はありますか？","デバイスごとに吸い方が違う"]],
+ t:["症状がなくても長期管理薬は毎日続ける","吸入ステロイドのあとはうがい","吸入器の残量の見方"],
+ w:["β刺激薬：動悸・手の震え","発作止めの使用回数が増えたら受診を勧める"],
+ k:["季節の変わり目に症状は出やすいですか？","最近、風邪をひきましたか？"]},
+{id:"bo",name:"骨粗鬆症",sub:"ビスホスホネート製剤",
+ q:[["n","起床時に、コップ1杯の水で飲めそうですか？",""],["a","飲んだあと30分は横にならず、飲食も控えられていますか？","食道障害・吸収低下を防ぐ"],["a","歯医者さんにかかる予定はありますか？","顎骨壊死のリスク申告"],["c","週1回（月1回）の服用日を決めていますか？",""]],
+ t:["水以外（お茶・牛乳など）で飲まない","歯科受診時は服用中と伝える","飲み忘れたときの対応を説明"],
+ w:["カルシウム・マグネシウム・鉄製剤は時間をあける","胸やけ・飲み込みにくさが出たら相談"],
+ k:["最近、転びそうになったことはありますか？","日光に当たる散歩はしていますか？"]},
+{id:"ns",name:"痛み止め",sub:"NSAIDs",
+ q:[["a","胃の痛みや、胃潰瘍になったことはありませんか？",""],["a","ほかの痛み止めや市販薬を使っていますか？","重複・併用に注意"],["n","痛み止めで喘息が出たことはありませんか？","アスピリン喘息"],["n","妊娠の可能性はありますか？","妊娠後期は禁忌の薬が多い"],["c","腎臓の病気を言われたことはありますか？",""]],
+ t:["空腹時を避けて飲む","痛いときだけの薬か、毎日飲む薬かを確認"],
+ w:["高齢者・腎機能低下・利尿薬やARB併用で腎障害","抗凝固薬・抗血小板薬との併用で出血リスク"],
+ k:["痛みはいつごろからですか？","どんなときに痛みが強くなりますか？"]},
+{id:"ab",name:"抗菌薬",sub:"内服抗菌薬",
+ q:[["a","これまでに抗菌薬で発疹などが出たことはありますか？","アレルギー歴"],["n","胃薬（マグネシウム・アルミニウム）や鉄剤を飲んでいますか？","キノロン系などの吸収低下"],["n","妊娠中や授乳中ではありませんか？",""],["a","下痢はしていませんか？",""]],
+ t:["症状が良くなっても指示どおり飲み切る","発疹・息苦しさが出たらすぐ受診"],
+ w:["キノロン系・テトラサイクリン系＋金属イオン製剤：服用時間をあける","マクロライド系は相互作用が多い（CYP3A4）","ワルファリンの作用が強まることがある"],
+ k:["熱はいつから出ていますか？","食事はとれていますか？"]},
+{id:"sl",name:"睡眠薬・抗不安薬",sub:"ベンゾジアゼピン系など",
+ q:[["c","眠れていますか？翌朝まで眠気が残っていませんか？",""],["a","夜中にトイレに起きたとき、ふらつきませんか？","転倒リスク（特に高齢者）"],["a","お酒は飲みますか？","併用で作用増強"],["n","車の運転をしますか？","添付文書の運転に関する注意を確認"]],
+ t:["飲んだらすぐ床につく","お酒と一緒に飲まない","自己判断で急にやめない"],
+ w:["高齢者のふらつき・転倒","長期連用による依存"],
+ k:["寝る前はどう過ごしていますか？","日中は眠くなりませんか？"]},
+{id:"pp",name:"胃薬",sub:"PPI・H2ブロッカー",
+ q:[["c","胸やけや胃の痛みは良くなりましたか？",""],["c","どのくらいの期間、飲み続けていますか？","長期使用は必要性を定期的に確認"],["n","ほかに飲んでいる薬はありますか？","クロピドグレルとオメプラゾールなどの相互作用"]],
+ t:["症状が治まっても自己判断で増減しない","黒い便・吐血があればすぐ受診"],
+ w:["H2ブロッカーは腎機能に応じて減量","長期使用の必要性を処方医と定期的に確認"],
+ k:["食後すぐ横になることはありますか？","最近、ストレスの多いことはありましたか？"]}
+];
+const ND=[
+ ["2026年11月","注","オンスイク注ミリオペン","インスリン エフシトラ アルファ","2型糖尿病","週1回投与の持効型インスリン","<b>週1回</b>の製剤。毎日打つインスリンとの取り違えや、打つ曜日の決め方を確認"],
+ ["2026年11月","内","エキスコプリ錠","セノバメート","てんかん部分発作","抗てんかん薬","規格が4種類（12.5〜200mg）あり、増量の段階を確認"],
+ ["2026年11月","内","イコタイド錠","イコトロキンラ","乾癬","飲み薬のIL-23受容体拮抗薬（ペプチド）","注射が中心だった領域の飲み薬。服用条件は添付文書で確認"],
+ ["2026年11月","内","オラデオ顆粒分包","ベロトラルスタット","遺伝性血管性浮腫（小児）","血漿カリクレイン阻害薬","小児用の顆粒。体重別の規格に注意"],
+ ["2026年11月","注","レケンビ皮下注ペン","レカネマブ","アルツハイマー病","抗アミロイドβ抗体","点滴に加えて皮下注ペンが登場。投与方法と管理体制を確認"],
+ ["2026年10月","内","ラプシド錠","レミブルチニブ","特発性の慢性蕁麻疹","BTK阻害薬","既存治療で効果不十分な慢性蕁麻疹に使う、初めての継続服用の飲み薬"],
+ ["2026年10月","内","オーゼイフル錠","オベポレクストン","ナルコレプシー タイプ1","オレキシン2受容体作動薬","不眠症のオレキシン受容体<b>拮抗</b>薬とは逆の作用。名前・作用の混同に注意"],
+ ["2026年10月","内","ブリヌスプリ錠","ブレンソカチブ","非嚢胞性線維症性気管支拡張症","DPP-1阻害薬","この領域で約20年ぶりの新しい作用機序"],
+ ["2026年10月","内","ブメリティカプセル","ジロキシメルフマラート","再発寛解型多発性硬化症","フマル酸系","テクフィデラと同系統の薬"],
+ ["2026年10月","外","ビレーズトリ14.4エアロスフィア","ブデソニド/グリコピロニウム/ホルモテロール","気管支喘息","吸入ステロイド＋LAMA＋LABA","<b>COPD用のビレーズトリと名前が似ている</b>。喘息用はグリコピロニウムが2倍量。取り違え注意"],
+ ["2026年10月","注","ヒブサーゴ皮下注","ベピロビルセン","B型肝炎（機能的治癒）","HBVのmRNAに結合するアンチセンス薬","在宅自己注射の対象。投与スケジュールの確認が大事"],
+ ["2026年8月","内","マルシロン配合錠","デソゲストレル/エチニルエストラジオール","月経困難症","低用量の卵胞ホルモン・黄体ホルモン配合剤","血栓症の症状（足の痛み・むくみ、胸の痛み）と喫煙の確認"],
+ ["2026年8月","内","ウェイリズ錠","リルザブルチニブ","免疫性血小板減少症（ITP）","BTK阻害薬","出血症状の聞き取りを"],
+ ["2026年8月","外","ロープレッサ点眼液","ネタルスジル","緑内障・高眼圧症","ROCK阻害薬","ほかの点眼薬との間隔、結膜充血について説明"],
+ ["2026年8月","内","ゾコーバ錠 25mg","エンシトレルビル","新型コロナウイルス感染症","3CLプロテアーゼ阻害薬","新しい規格。<b>併用禁忌が多い</b>ので併用薬を必ず確認"],
+ ["2026年7月","内","ジャスケイド錠","ネランドミラスト","肺線維症","PDE4B阻害薬","下痢など消化器症状の聞き取りを"],
+ ["2026年5月","内","インレビックカプセル","フェドラチニブ","骨髄線維症","JAK2阻害薬","消化器症状と、添付文書の重要な注意を確認"],
+ ["2026年4月","内","アクイプタ錠","アトゲパント","片頭痛発作の発症抑制","CGRP受容体拮抗薬（飲み薬・予防）","<b>予防</b>の薬。発作時の頓服薬との違いを説明"],
+ ["2026年4月","内","イドビンソ配合錠","ドラビリン/イスラトラビル","HIV感染症","抗HIV薬2剤の配合","飲み忘れ防止と併用薬の確認"],
+ ["2026年4月","内","ツカイザ錠","ツカチニブ","HER2陽性乳がん","HER2チロシンキナーゼ阻害薬","下痢・肝機能について確認"],
+ ["2026年3月","内","ザズベイカプセル","ズラノロン","うつ病","GABA-A受容体に作用する神経ステロイド","眠気と運転について添付文書で確認し説明。服用期間が決まっている"],
+ ["2026年3月","内","イセルティ錠","リンザゴリクス","子宮筋腫","GnRHアンタゴニスト","ほてりなど低エストロゲン症状と、骨への影響の説明"],
+ ["2026年3月","外","アバレプト懸濁性点眼液","モツギバトレプ","ドライアイ","新しいドライアイ治療薬","懸濁性なので使う前によく振る"],
+ ["2026年3月","内","エクテリー錠","セベトラルスタット","遺伝性血管性浮腫","血漿カリクレイン阻害薬（発作時の飲み薬）","発作時に使う薬。持ち歩きと使うタイミングを確認"]
+];
+const MEMO=[
+ ["2019年","調剤業務のあり方（いわゆる0402通知）","薬剤師の管理のもと、ピッキングなど一部の業務を薬剤師以外が行えることが明確化。"],
+ ["2020年〜","オンライン服薬指導","規制緩和が進み、オンラインでの服薬指導が一般的に。"],
+ ["2022年","リフィル処方箋","一定期間、繰り返し使える処方箋の運用が開始。"],
+ ["2023年","電子処方箋","運用開始。重複投薬・併用禁忌のチェックが全国的に可能に。"],
+ ["2024年","マイナ保険証・長期収載品の選定療養","12月に従来の保険証の新規発行が停止。10月から後発品のある先発品を希望すると特別の料金。"],
+ ["2026年","調剤報酬改定","2年ごとの改定。最新の点数・算定要件は厚労省の資料で確認。"]
+];
+const BUILTIN_TABS=[["q","質問リスト"],["g","疑義照会の型"],["n","新薬情報"],["m","制度変化"],["x:memo","マイメモ"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nid=p=>p+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const KINDS=["cls","add","note","drug","tab","entry","ndpref"];
+
+/* ---------- storage: account (db) when available, else this device ---------- */
+let items=new Map(), mode="local", col=null, loaded=false;
+const LK="omamori_items_v1";
+function readLocal(){try{return new Map(Object.entries(JSON.parse(localStorage.getItem(LK)||"{}")))}catch(e){return new Map()}}
+function writeLocal(){try{localStorage.setItem(LK,JSON.stringify(Object.fromEntries(items)))}catch(e){toast("この端末に保存できませんでした")}}
+items=readLocal();
+function setStatus(t){$("#st").textContent=t}
+setStatus("保存先：この端末");
+async function put(id,obj){
+  obj.updated=Date.now();
+  items.set(id,obj);renderAll();
+  if(mode==="db"){try{await col.doc(id).set(obj)}catch(e){toast("保存できませんでした。通信を確認してください")}}else writeLocal();
+}
+async function del(id){
+  items.delete(id);renderAll();
+  if(mode==="db"){try{await col.doc(id).delete()}catch(e){toast("削除できませんでした")}}else writeLocal();
+}
+setStatus("保存先：この端末（機種変更の前は「マイメモ」のバックアップを）");
+const all=k=>[...items].filter(([,v])=>v.kind===k);
+
+/* ---------- dialog ---------- */
+let onSave=null;
+function openForm(title,fields,save,okText){
+  $("#dlgt").textContent=title;
+  $("#dlgf").innerHTML=fields.map(f=>{
+    const id="f_"+f.k;
+    const input=f.type==="area"?`<textarea class="f" id="${id}">${esc(f.v)}</textarea>`
+      :f.type==="select"?`<select class="f" id="${id}">${f.opts.map(o=>`<option value="${esc(o[0])}"${o[0]===f.v?" selected":""}>${esc(o[1])}</option>`).join("")}</select>`
+      :`<input class="f" id="${id}" value="${esc(f.v)}" placeholder="${esc(f.ph||"")}">`;
+    return `<div class="fld"><label class="label" for="${id}">${esc(f.label)}${f.req?"（必須）":""}</label>${input}</div>`}).join("");
+  $("#dlgo").textContent=okText||"保存";
+  $("#dlgo").className="btn "+(okText==="削除する"?"red":"fill");
+  onSave=()=>{const v={};for(const f of fields){v[f.k]=$("#f_"+f.k).value.trim();if(f.req&&!v[f.k]){$("#f_"+f.k).focus();return false}}save(v);return true};
+  $("#ov").classList.add("on");
+  setTimeout(()=>($("#dlgf input,#dlgf textarea,#dlgf select")||$("#dlgo")).focus(),30);
+}
+function closeForm(){$("#ov").classList.remove("on");onSave=null}
+function confirmDel(what,fn){openForm(what+"を削除しますか？",[],fn,"削除する")}
+$("#dlg").addEventListener("submit",e=>{e.preventDefault();if(onSave&&onSave())closeForm()});
+$("#dlgc").addEventListener("click",closeForm);
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeForm()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains("on"))closeForm()});
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2000)}
+
+/* ---------- tabs ---------- */
+let tab="q";
+try{tab=localStorage.getItem("omamori_tab")||"q"}catch(e){}
+function tabList(){return [...BUILTIN_TABS,...all("tab").sort((a,b)=>(a[1].created||0)-(b[1].created||0)).map(([k,v])=>["x:"+k,v.title])]}
+function renderTabs(){
+  const L=tabList();if(!L.some(t=>t[0]===tab))tab="q";
+  $("#tabs").innerHTML=L.map(([k,n])=>`<button role="tab" data-t="${esc(k)}" aria-selected="${k===tab}">${esc(n)}</button>`).join("")+`<button class="add" id="addtab" aria-label="タブを追加">＋タブ</button>`;
+  const p=tab.startsWith("x:")?"p-x":"p-"+tab;
+  document.querySelectorAll(".panel").forEach(s=>s.classList.toggle("on",s.id===p));
+  try{localStorage.setItem("omamori_tab",tab)}catch(e){}
+}
+$("#tabs").addEventListener("click",e=>{
+  if(e.target.closest("#addtab")){openForm("タブを追加",[{k:"title",label:"タブの名前",req:1,ph:"例：在宅医療、漢方、よく聞かれること"}],v=>{const id=nid("tab");tab="x:"+id;$("#xq").value="";put(id,{kind:"tab",title:v.title,created:Date.now()})});return}
+  const b=e.target.closest("button[data-t]");if(b){if(b.dataset.t!==tab)$("#xq").value="";tab=b.dataset.t;renderAll()}
+});
+
+/* ---------- question list ---------- */
+let cur="bp",qmode="n";
+try{const s=JSON.parse(localStorage.getItem("omamori")||"{}");if(s.cur)cur=s.cur;if(["n","c","x"].includes(s.mode))qmode=s.mode}catch(e){}
+function classes(){return [...D.map(d=>({...d,mine:false})),...all("cls").sort((a,b)=>(a[1].created||0)-(b[1].created||0)).map(([k,v])=>({id:k,name:v.name,sub:v.sub||"",q:[],t:[],w:[],k:[],mine:true}))]}
+function adds(cls,field){return all("add").filter(([,v])=>v.cls===cls&&v.field===field).sort((a,b)=>(a[1].created||0)-(b[1].created||0))}
+const delBtn=(id,label)=>`<button class="x" data-del="${esc(id)}" aria-label="${esc(label)}を削除">削除</button>`;
+function renderQ(){
+  const C=classes();if(!C.some(c=>c.id===cur))cur=C[0].id;
+  const d=C.find(c=>c.id===cur);
+  $("#chips").innerHTML=C.map(x=>`<button class="chip${x.mine?" mine":""}" data-id="${esc(x.id)}" aria-pressed="${x.id===cur}">${esc(x.name)}</button>`).join("")+`<button class="chip plus" id="addcls">＋分類を追加</button>`;
+  document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===qmode));
+  $("#envtitle").textContent=d.name;$("#envsub").textContent=d.sub||"自分で追加した分類";
+  $("#delcls").hidden=!d.mine;
+  const own=adds(cur,"q").map(([k,v])=>[v.mode||"a",esc(v.text),esc(v.why),k]);
+  const qs=[...d.q,...own];
+  const pri=q=>q[0]===qmode||(qmode==="x"&&q[0]==="n");
+  qs.sort((a,b)=>(pri(b)||b[0]==="a")-(pri(a)||a[0]==="a"));
+  $("#qs").innerHTML=qs.length?qs.map((q,i)=>{const tag=pri(q)?'<span class="tag p">優先</span>':q[0]==="a"?'<span class="tag o">毎回</span>':"";const mine=q[3]?'<span class="tag m">自分</span>':"";return `<li><input type="checkbox" id="q${i}"><label for="q${i}">${tag}${mine}<span class="qt">${q[1]}</span>${q[2]?`<span class="why">${q[2]}</span>`:""}</label>${q[3]?delBtn(q[3],"質問"):""}</li>`}).join(""):'<li class="empty" style="display:block">まだ質問がありません。「＋質問を追加」から書き込めます。</li>';
+  const side=(f,base)=>[...base.map(x=>`<li>${x}</li>`),...adds(cur,f).map(([k,v])=>`<li class="mine">${esc(v.text)} ${delBtn(k,"項目")}</li>`)].join("")||'<li class="small" style="list-style:none;margin-left:-1.2em">まだありません</li>';
+  $("#tell").innerHTML=side("t",d.t);$("#warn").innerHTML=side("w",d.w);$("#talk").innerHTML=side("k",d.k);
+  const note=items.get("note_"+cur);
+  if(document.activeElement!==$("#clsnote"))$("#clsnote").value=note?.text||"";
+  try{localStorage.setItem("omamori",JSON.stringify({cur,mode:qmode}))}catch(e){}
+}
+$("#chips").addEventListener("click",e=>{
+  if(e.target.closest("#addcls")){openForm("薬の分類を追加",[{k:"name",label:"分類の名前",req:1,ph:"例：抗てんかん薬、漢方薬、点眼薬"},{k:"sub",label:"補足（含まれる薬など）",ph:"例：バルプロ酸、ラモトリギンなど"}],v=>{const id=nid("cls");cur=id;put(id,{kind:"cls",name:v.name,sub:v.sub,created:Date.now()})});return}
+  const b=e.target.closest(".chip[data-id]");if(b){cur=b.dataset.id;renderQ()}
+});
+$("#seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){qmode=b.dataset.m;renderQ()}});
+$("#qs").addEventListener("change",e=>{const li=e.target.closest("li");if(li)li.classList.toggle("done",e.target.checked)});
+$("#next").addEventListener("click",()=>{document.querySelectorAll("#qs input").forEach(c=>{c.checked=false;c.closest("li").classList.remove("done")});toast("チェックを消しました")});
+$("#copy").addEventListener("click",async()=>{const txt=[...document.querySelectorAll("#qs .qt")].map(l=>"・"+l.textContent).join("\n");try{await navigator.clipboard.writeText($("#envtitle").textContent+"\n"+txt);toast("コピーしました")}catch(e){toast("コピーできませんでした")}});
+$("#addq").addEventListener("click",()=>openForm("質問を追加（"+$("#envtitle").textContent+"）",[
+  {k:"text",label:"患者さんへの質問",req:1,ph:"例：最近、手足のしびれはありませんか？"},
+  {k:"why",label:"聞く理由（自分用のメモ）",ph:"例：〇〇の副作用"},
+  {k:"mode",label:"優先して聞く場面",type:"select",v:"a",opts:[["a","毎回"],["n","新規のとき"],["c","継続のとき"],["x","変更・追加のとき"]]}
+],v=>put(nid("add"),{kind:"add",cls:cur,field:"q",text:v.text,why:v.why,mode:v.mode,created:Date.now()})));
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.add;const n={t:"必ず伝えること",w:"注意すること",k:"会話のきっかけ"}[f];openForm(n+"を追加",[{k:"text",label:n,req:1}],v=>put(nid("add"),{kind:"add",cls:cur,field:f,text:v.text,created:Date.now()}))}));
+$("#delcls").addEventListener("click",()=>{const c=cur;confirmDel("分類「"+$("#envtitle").textContent+"」と、その中に書いた内容",()=>{all("add").filter(([,v])=>v.cls===c).forEach(([k])=>del(k));if(items.has("note_"+c))del("note_"+c);del(c);cur="bp"})});
+let noteT=null;
+function saveNote(){clearTimeout(noteT);const c=cur,t=$("#clsnote").value;const old=items.get("note_"+c)?.text||"";if(t===old)return;if(!t&&items.has("note_"+c))del("note_"+c);else put("note_"+c,{kind:"note",cls:c,text:t});$("#notest").textContent="保存しました"}
+$("#clsnote").addEventListener("input",()=>{$("#notest").textContent="入力中…";clearTimeout(noteT);noteT=setTimeout(saveNote,1200)});
+$("#clsnote").addEventListener("blur",saveNote);
+
+/* ---------- new drugs: shared list (auto-updated) + own additions ---------- */
+let nf="";
+const fk={"内":"内服","外":"吸入・点眼","注":"注射"};
+const MD={"2026年11月":"2026-11-13","2026年10月":"2026-10-14","2026年8月":"2026-08-13","2026年7月":"2026-07-15","2026年5月":"2026-05-20","2026年4月":"2026-04-15","2026年3月":"2026-03-18"};
+const strip=s=>String(s).replace(/<\/?b>/g,"");
+let shared=ND.map((d,i)=>["b"+i,{listed:MD[d[0]]||"",form:d[1],name:d[2],generic:d[3],eff:d[4],moa:d[5],point:strip(d[6]),status:"auto"}]);
+let ndMeta=null,isOwner=false,sdb=null;
+const today=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const ym=s=>{const m=/^(\d{4})-(\d{2})/.exec(s||"");return m?`${m[1]}年${+m[2]}月`:""};
+const ymd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?`${m[1]}年${+m[2]}月${+m[3]}日`:""};
+function yearAgo(){const t=new Date();t.setFullYear(t.getFullYear()-1);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}
+/* per-person list settings: which cards are added/removed, and their order */
+const pref=()=>{const p=items.get("ndpref")||{};return {hidden:Array.isArray(p.hidden)?p.hidden:[],added:Array.isArray(p.added)?p.added:[],order:Array.isArray(p.order)?p.order:[]}};
+function savePref(p){put("ndpref",{kind:"ndpref",hidden:[...new Set(p.hidden)],added:[...new Set(p.added)],order:[...new Set(p.order)]})}
+const mv=(k,canUp,canDown)=>`<button class="x" data-mv="${esc(k)}" data-d="-1" aria-label="上へ"${canUp?"":" disabled"}>↑</button><button class="x" data-mv="${esc(k)}" data-d="1" aria-label="下へ"${canDown?"":" disabled"}>↓</button>`;
+function card(k,v,own,ctx){
+  ctx=ctx||{};
+  const st=own?'<span class="tag m">自分</span>':v.status==="checked"?'<span class="tag p">確認済み</span>':'<span class="tag o">未確認</span>';
+  const when=own?esc(v.when):(v.listed?(v.listed>today()?ymd(v.listed)+" 収載予定":ym(v.listed)+" 収載"):"");
+  const move=ctx.main&&ctx.movable?mv(k,ctx.i>0,ctx.i<ctx.n-1):"";
+  const ownerTools=!own&&isOwner?(v.status==="checked"?`<button class="x" data-st="${esc(k)}" data-v="auto">未確認に戻す</button>`:`<button class="x" data-st="${esc(k)}" data-v="checked">確認済みにする</button>`):"";
+  const tools=ctx.more?`<button class="x" data-inc="${esc(k)}">＋一覧に入れる</button>${ownerTools}`
+    :own?`${move}<button class="x" data-edrug="${esc(k)}">編集</button>${delBtn(k,"薬")}`
+    :ctx.main?`${move}<button class="x" data-rm="${esc(k)}" aria-label="${esc(v.name)}を一覧から削除">削除</button>${ownerTools}`:ownerTools;
+  const src=!own&&/^https:\/\//.test(v.source||"")?` <a class="x" href="${esc(v.source)}">出典${/mhlw\.go\.jp/.test(v.source)?"（厚生労働省）":""}</a>`:"";
+  return `<div class="dc k${esc(v.form)}${own?" mine":""}"><div class="mt"><span>${when} ${st}</span><span>${fk[v.form]||""}</span></div><h3>${esc(v.name)}</h3><div class="gn">${esc(v.generic)}</div><p class="ef">${esc(v.eff)}</p><div class="gn">${esc(v.moa)}</div><p class="pt">${esc(v.point)}</p>${tools||src?`<div class="ea" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">${tools}${src}</div>`:""}</div>`;
+}
+/* main list in display order: cards not yet ordered come first (newest first), then the person's own order */
+function mainList(own,recent,P){
+  const base=[...own,...recent.filter(([k,v])=>!P.hidden.includes(k)&&(v.tier!=="extra"||P.added.includes(k)))];
+  const pos=new Map(P.order.map((k,i)=>[k,i]));
+  const fresh=base.filter(([k])=>!pos.has(k)),ordered=base.filter(([k])=>pos.has(k)).sort((a,b)=>pos.get(a[0])-pos.get(b[0]));
+  return [...fresh,...ordered];
+}
+function curMain(){
+  const cut=yearAgo();
+  const recent=shared.filter(([,v])=>v.status!=="hidden"&&(v.listed||"")>=cut).sort((a,b)=>(b[1].listed||"").localeCompare(a[1].listed||""));
+  const own=all("drug").sort((a,b)=>(b[1].created||0)-(a[1].created||0));
+  return mainList(own,recent,pref()).map(([k])=>k);
+}
+function renderND(){
+  const q=$("#nq").value.trim().toLowerCase();
+  const hit=v=>(!nf||v.form===nf)&&(!q||[v.name,v.generic,v.eff,v.moa,v.point,v.when].join(" ").toLowerCase().includes(q));
+  const cut=yearAgo();
+  const S=shared.filter(([,v])=>v.status!=="hidden").sort((a,b)=>(b[1].listed||"").localeCompare(a[1].listed||""));
+  const recent=S.filter(([,v])=>(v.listed||"")>=cut),old=S.filter(([,v])=>(v.listed||"")<cut);
+  const own=all("drug").sort((a,b)=>(b[1].created||0)-(a[1].created||0));
+  const P=pref();
+  const inMain=([k,v])=>!P.hidden.includes(k)&&(v.tier!=="extra"||P.added.includes(k));
+  const L=mainList(own,recent,P);
+  const filtering=!!(q||nf);
+  const V=L.filter(([,v])=>hit(v));
+  const r=V.map(([k,v],i)=>card(k,v,v.kind==="drug",{main:true,movable:!filtering,i,n:V.length}));
+  $("#nd").innerHTML=r.length?r.join(""):'<p class="empty">見つかりませんでした。</p>';
+  $("#ndhint").textContent=filtering?"絞り込み中は順番を入れ替えられません。":"カードの「↑」「↓」で順番を入れ替え、「削除」で一覧から外せます。外したカードは下の「一覧にない新薬」から戻せます。";
+  $("#ndreset").hidden=!P.order.length;
+  const more=recent.filter(x=>!inMain(x)).filter(([,v])=>hit(v));
+  $("#ndmore").hidden=!more.length;$("#ndmoresum").textContent=`一覧にない新薬（${more.length}件）`;
+  $("#ndm").innerHTML=more.map(([k,v])=>card(k,v,false,{more:true})).join("");
+  const ro=old.filter(([,v])=>hit(v));
+  $("#ndold").hidden=!ro.length;$("#ndoldsum").textContent=`1年より前の新薬（${ro.length}件）`;$("#ndo").innerHTML=ro.map(([k,v])=>card(k,v,false)).join("");
+  const td=today();
+  const ds=recent.map(([,v])=>v.listed).filter(d=>d&&d<=td).sort();
+  const days=[...new Set(ds)];
+  const soon=[...new Set(recent.map(([,v])=>v.listed).filter(d=>d>td))].sort();
+  $("#ndlead").textContent=`過去1年に薬価収載された新薬から、薬局で扱う薬（飲み薬・吸入薬・点眼薬・自己注射）を表示しています（${L.filter(([,v])=>v.kind!=="drug").length}品目。院内で使う注射薬や、自己注射の対象か確認できていない注射薬は、下の「一覧にない新薬」にあります）。`+(days.length?`新薬の薬価収載は年に数回まとめて行われるため、この期間の収載日は${days.length}回（${days.map(d=>{const m=/^\d{4}-(\d{2})-(\d{2})/.exec(d);return m?`${+m[1]}月${+m[2]}日`:d}).join("、")}）です。`:"この期間の新薬はまだ登録されていません。")+(soon.length?`ほかに${soon.map(ymd).join("、")}の収載予定分も載せています。`:"");
+  $("#ndmeta").textContent=ndMeta?`最終チェック：${ymd(ndMeta.lastChecked)}　最新の収載日：${ymd(ndMeta.lastListing)}`:"";
+}
+/* new-drug data is a public file next to this page; it is re-read every time the app opens */
+const ndFallback=shared;shared=[];
+(async()=>{
+  try{
+    const r=await fetch("newdrugs.json",{cache:"no-cache"});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    if(!Array.isArray(j.drugs))throw new Error("bad data");
+    shared=j.drugs.filter(d=>d&&d.id&&d.name).map(d=>[String(d.id),{...d}]);
+    ndMeta={lastChecked:j.lastChecked,lastListing:j.lastListing};
+  }catch(e){shared=ndFallback;toast("新薬データを読み込めませんでした。通信を確認してください")}
+  renderND();
+})();
+$("#p-n").addEventListener("click",async e=>{const b=e.target.closest("[data-st]");if(!b||!sdb)return;const id=b.dataset.st,v=shared.find(x=>x[0]===id)?.[1];if(!v)return;
+  const nv={...v,status:b.dataset.v};if(b.dataset.v==="checked")nv.checkedAt=today();
+  try{await sdb.doc("newdrugs/"+id).set(nv);toast(b.dataset.v==="hidden"?"一覧に表示しないようにしました":"更新しました")}catch(err){toast("更新できませんでした")}});
+function drugForm(id){const v=items.get(id)||{form:"内"};openForm(id?"薬を編集":"薬を追加",[
+  {k:"name",label:"製品名",req:1,v:v.name},{k:"generic",label:"一般名",v:v.generic},{k:"when",label:"収載・発売の時期",v:v.when,ph:"例：2027年2月"},
+  {k:"form",label:"剤形",type:"select",v:v.form,opts:[["内","内服"],["外","吸入・点眼など"],["注","注射"]]},
+  {k:"eff",label:"効能（簡単に）",v:v.eff},{k:"moa",label:"作用の仕組み",v:v.moa},{k:"point",label:"薬局でのポイント",type:"area",v:v.point}
+],x=>put(id||nid("drug"),{kind:"drug",...x,created:v.created||Date.now()}))}
+$("#adddrug").addEventListener("click",()=>drugForm());
+$("#nq").addEventListener("input",renderND);
+$("#nf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;nf=b.dataset.f;document.querySelectorAll("#nf button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderND()});
+$("#p-n").addEventListener("click",e=>{const b=e.target.closest("[data-edrug]");if(b)drugForm(b.dataset.edrug)});
+$("#p-n").addEventListener("click",e=>{
+  const m=e.target.closest("[data-mv]"),rm=e.target.closest("[data-rm]"),inc=e.target.closest("[data-inc]");
+  if(m){const k=m.dataset.mv,d=+m.dataset.d,L=curMain(),i=L.indexOf(k),j=i+d;if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];const p=pref();p.order=L;savePref(p);
+    requestAnimationFrame(()=>{const nb=document.querySelector(`#nd [data-mv="${CSS.escape(k)}"][data-d="${d}"]`)||document.querySelector(`#nd [data-mv="${CSS.escape(k)}"]`);nb?.focus()});return}
+  if(rm){const k=rm.dataset.rm,p=pref();p.hidden.push(k);p.added=p.added.filter(x=>x!==k);p.order=p.order.filter(x=>x!==k);savePref(p);toast("一覧から外しました（下の「一覧にない新薬」から戻せます）");return}
+  if(inc){const k=inc.dataset.inc,p=pref();p.hidden=p.hidden.filter(x=>x!==k);p.added.push(k);savePref(p);toast("一覧に入れました");return}
+});
+$("#ndresetb").addEventListener("click",()=>{const p=pref();p.order=[];savePref(p);toast("並び順を元に戻しました")});
+
+/* ---------- my tabs ---------- */
+function renderX(){
+  if(!tab.startsWith("x:"))return;
+  const tid=tab.slice(2),isMemo=tid==="memo";
+  $("#xtitle").textContent=isMemo?"マイメモ":(items.get(tid)?.title||"");
+  $("#rentab").hidden=isMemo;$("#deltab").hidden=isMemo;$("#bk").hidden=!isMemo;
+  const q=$("#xq").value.trim().toLowerCase();
+  const es=all("entry").filter(([,v])=>v.tab===tid&&(!q||(v.title+" "+v.body).toLowerCase().includes(q))).sort((a,b)=>(b[1].updated||0)-(a[1].updated||0));
+  $("#entries").innerHTML=es.length?es.map(([k,v])=>`<div class="entry"><h3>${esc(v.title)}</h3><p>${esc(v.body)}</p><div class="ea"><span class="small">${new Date(v.updated||v.created).toLocaleDateString("ja-JP")} 更新</span><button class="x" data-eent="${esc(k)}">編集</button>${delBtn(k,"メモ")}</div></div>`).join(""):`<p class="empty">${q?"見つかりませんでした。":"まだ何も書いていません。「＋書く」から、覚えておきたいことを残せます。"}</p>`;
+}
+function entryForm(id){const v=items.get(id)||{};openForm(id?"編集":"書く",[{k:"title",label:"見出し",req:1,v:v.title,ph:"例：〇〇先生の処方の傾向"},{k:"body",label:"内容",type:"area",v:v.body}],x=>put(id||nid("ent"),{kind:"entry",tab:v.tab||tab.slice(2),title:x.title,body:x.body,created:v.created||Date.now()}))}
+$("#addentry").addEventListener("click",()=>entryForm());
+$("#entries").addEventListener("click",e=>{const b=e.target.closest("[data-eent]");if(b)entryForm(b.dataset.eent)});
+$("#xq").addEventListener("input",renderX);
+$("#rentab").addEventListener("click",()=>{const id=tab.slice(2),v=items.get(id);if(!v)return;openForm("タブの名前を変える",[{k:"title",label:"タブの名前",req:1,v:v.title}],x=>put(id,{...v,title:x.title}))});
+$("#deltab").addEventListener("click",()=>{const id=tab.slice(2);confirmDel("タブ「"+$("#xtitle").textContent+"」と、その中のメモ",()=>{all("entry").filter(([,v])=>v.tab===id).forEach(([k])=>del(k));del(id);tab="q"})});
+
+/* ---------- delete buttons anywhere ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const id=b.dataset.del;confirmDel(b.getAttribute("aria-label").replace("を削除",""),()=>del(id))});
+
+/* ---------- backup ---------- */
+$("#bkcopy").addEventListener("click",async()=>{const txt=JSON.stringify({app:"omamori",v:1,items:Object.fromEntries(items)});try{await navigator.clipboard.writeText(txt);toast("すべてコピーしました（"+items.size+"件）")}catch(e){$("#bktext").value=txt;toast("下の欄に表示しました。手動でコピーしてください")}});
+$("#bkload").addEventListener("click",()=>{let o;try{o=JSON.parse($("#bktext").value)}catch(e){toast("読み取れませんでした");return}
+  if(!o||o.app!=="omamori"||typeof o.items!=="object"){toast("このアプリのバックアップではないようです");return}
+  let n=0;for(const [k,v] of Object.entries(o.items)){if(v&&KINDS.includes(v.kind)&&/^[\w-]+$/.test(k)){put(k,{...v});n++}}
+  $("#bktext").value="";toast(n+"件を復元しました")});
+
+/* ---------- static ---------- */
+$("#memo").innerHTML=MEMO.map(m=>`<div class="box"><div class="yr">${m[0]}</div><h3>${m[1]}</h3><p style="margin:0">${m[2]}</p></div>`).join("");
+function renderAll(){renderTabs();renderQ();renderND();renderX()}
+renderAll();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>

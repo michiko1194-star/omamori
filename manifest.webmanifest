@@ -1,0 +1,17 @@
+{
+  "name": "服薬指導のおまもり",
+  "short_name": "おまもり",
+  "description": "薬剤師向けの無料の服薬指導ノート。患者さんへの質問リスト、疑義照会の型、新薬情報、制度変化のメモ。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4fa3",
+  "categories": ["medical", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
