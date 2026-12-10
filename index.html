@@ -127,7 +127,7 @@ details.bk summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:4
 <body>
 <header class="top">
   <h1>服薬指導のおまもり</h1>
-  <span class="st" id="st">保存先を確認中…</span>
+  <span class="st" id="st">メモの保存先を確認しています…</span>
 </header>
 <nav class="tabs" role="tablist" aria-label="表示の切り替え" id="tabs"></nav>
 
@@ -341,7 +341,7 @@ function readLocal(){try{return new Map(Object.entries(JSON.parse(localStorage.g
 function writeLocal(){try{localStorage.setItem(LK,JSON.stringify(Object.fromEntries(items)))}catch(e){toast("この端末に保存できませんでした")}}
 items=readLocal();
 function setStatus(t){$("#st").textContent=t}
-setStatus("保存先：この端末");
+
 async function put(id,obj){
   obj.updated=Date.now();
   items.set(id,obj);renderAll();
@@ -351,7 +351,7 @@ async function del(id){
   items.delete(id);renderAll();
   if(mode==="db"){try{await col.doc(id).delete()}catch(e){toast("削除できませんでした")}}else writeLocal();
 }
-setStatus("保存先：この端末（機種変更の前は「マイメモ」のバックアップを）");
+setStatus("書いたメモはこの端末の中だけに保存されます（機種変更の前は「マイメモ」からバックアップしてください）");
 const all=k=>[...items].filter(([,v])=>v.kind===k);
 
 /* ---------- dialog ---------- */
